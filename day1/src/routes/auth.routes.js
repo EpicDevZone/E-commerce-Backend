@@ -8,12 +8,12 @@ import {
   forgotPasswordSchema,
   resetPasswordSchema,
 } from "../libs/schema/auth.schema.js";
-import userSchema from "../libs/schema/user.schema.js";
+import userSchemas from "../libs/schema/user.schema.js";
 
 //!login route
 router.post("/login", validate(loginSchema), authController.login);
 //!register Route
-router.post("/register", validate(userSchema.userSchema), authController.register);
+router.post("/register", validate(userSchemas.userSchema), authController.register);
 //!forgot-password Route
 router.post(
   "/forgot-password",
