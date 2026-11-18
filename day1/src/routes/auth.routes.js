@@ -13,8 +13,8 @@ import userSchema from "../libs/schema/user.schema.js";
 //!login route
 router.post("/login", validate(loginSchema), authController.login);
 //!register Route
-router.post("/register", validate(userSchema), authController.register);
-//!register Route
+router.post("/register", validate(userSchema.userSchema), authController.register);
+//!forgot-password Route
 router.post(
   "/forgot-password",
   validate(forgotPasswordSchema),
