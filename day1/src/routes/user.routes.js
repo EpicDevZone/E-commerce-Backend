@@ -1,7 +1,7 @@
 import express from "express";
 const router = express.Router();
 import userController from "../controllers/user.controller.js";
-import schemas from "../libs/Schema/user.schema.js";
+import schemas from "../libs/schema/user.schema.js";
 import validate from "../middlewares/validator.middlleware.js";
 import Auth from "../middlewares/auth.middleware.js";
 import { ROLE_ADMIN } from "../constants/roles.js";

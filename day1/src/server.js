@@ -34,21 +34,21 @@ app.use("/api/auth", authRoutes);
 app.use("/api/products", upload.array("images", 5), productRoutes);
 app.use("/api/orders", orderRoutes);
 
-//! Test route
-app.post("/send-email", async (req, res) => {
-  try {
-    await SendEmail({
-      from: "onboarding@resend.dev",
-      to: "sunilkathayat41@gmail.com",
-      subject: "Hello World",
-      html: "<p>Congrats on sending your <strong>first email</strong>!</p>",
-    });
+// //! Test route
+// app.post("/send-email", async (req, res) => {
+//   try {
+//     await SendEmail({
+//       from: "onboarding@resend.dev",
+//       to: "sunilkathayat41@gmail.com",
+//       subject: "Hello World",
+//       html: "<p>Congrats on sending your <strong>first email</strong>!</p>",
+//     });
 
-    res.json({ message: "Email send seccuessfully" });
-  } catch (error) {
-    console.log(error);
-  }
-});
+//     res.json({ message: "Email send seccuessfully" });
+//   } catch (error) {
+//     console.log(error);
+//   }
+// });
 
 //?start the server
 app.listen(config.port, () => {
