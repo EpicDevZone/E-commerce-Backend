@@ -1,0 +1,56 @@
+import express from "express";
+import config from "./config/config.js";
+import connectDB from "./config/database.js";
+import userRoutes from "./routes/user.routes.js";
+import productRoutes from "./routes/product.routes.js";
+import orderRoutes from "./routes/order.route.js";
+import authRoutes from "./routes/auth.routes.js";
+import logger from "./middlewares/logger.js";
+import multer from "multer";
+import connectCloudinary from "./config/cloudinary.js";
+import SendEmail from "./utils/emailSend.js";
+
+//?initialize the app
+const app = express();
+
+//! this is used instead of body-parser to parse the request body
+app.use(express.json());
+
+//!file upload at RAM
+const upload = multer({ storage: multer.memoryStorage() });
+
+//! Looger global middleware
+app.use(logger);
+
+//!connect Database with the server
+connectDB();
+
+//! connect cloudinary with the server
+connectCloudinary();
+
+//?initialize the routes also for the file uplaods multer
+app.use("/api/users", upload.single("image"), userRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/products", upload.array("images", 5), productRoutes);
+app.use("/api/orders", orderRoutes);
+
+//! Test route
+app.post("/send-email", async (req, res) => {
+  try {
+    await SendEmail({
+      from: "onboarding@resend.dev",
+      to: "sunilkathayat41@gmail.com",
+      subject: "Hello World",
+      html: "<p>Congrats on sending your <strong>first email</strong>!</p>",
+    });
+
+    res.json({ message: "Email send seccuessfully" });
+  } catch (error) {
+    console.log(error);
+  }
+});
+
+//?start the server
+app.listen(config.port, () => {
+  console.log(`Server is running on port ${config.port}`);
+});
