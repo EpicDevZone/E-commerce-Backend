@@ -6,8 +6,6 @@ import roleBasedAuth from "../middlewares/roleBasedAuth.middleware.js";
 import validate from "../middlewares/validator.middlleware.js";
 import productSchema from "../libs/schema/product.schema.js";
 
- 
-
 //!create product  route
 router.post(
   "/",
@@ -20,7 +18,7 @@ router.post(
 //! get all product route
 router.get(
   "/",
- 
+
   // roleBasedAuth("MERCHANT"),
   productController.getProduct,
 );
@@ -43,7 +41,7 @@ router.get(
 //!get product by Id route
 router.get(
   "/:id",
-  auth,
+
   // roleBasedAuth("MERCHANT"),
   productController.getProductById,
 );
