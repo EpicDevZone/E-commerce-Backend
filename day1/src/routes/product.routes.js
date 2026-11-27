@@ -26,14 +26,14 @@ router.get(
 //!get brands of all products created route
 router.get(
   "/brands",
-  auth,
+ 
   // roleBasedAuth("MERCHANT"),
   productController.getBrands,
 );
 //!get category of all products created route
 router.get(
   "/categories",
-  auth,
+ 
   // roleBasedAuth("MERCHANT"),
   productController.getCategories,
 );
