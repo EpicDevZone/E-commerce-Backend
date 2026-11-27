@@ -41,7 +41,7 @@ router.get(
 //!get product by Id route
 router.get(
   "/:id",
-
+  auth,
   // roleBasedAuth("MERCHANT"),
   productController.getProductById,
 );
