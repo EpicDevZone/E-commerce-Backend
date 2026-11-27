@@ -20,7 +20,7 @@ router.post(
 //! get all product route
 router.get(
   "/",
-  auth,
+ 
   // roleBasedAuth("MERCHANT"),
   productController.getProduct,
 );
