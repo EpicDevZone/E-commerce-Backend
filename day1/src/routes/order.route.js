@@ -1,14 +1,18 @@
 import express from "express";
 import orderController from "../controllers/order.controller.js";
 import Auth from "../middlewares/auth.middleware.js";
-import { ROLE_ADMIN, ROLE_CUSTOMER , ROLE_MERCHANT } from "../constants/roles.js";
+import {
+  ROLE_ADMIN,
+  ROLE_CUSTOMER,
+  ROLE_MERCHANT,
+} from "../constants/roles.js";
 import roleBasedAuth from "../middlewares/roleBasedAuth.middleware.js";
 import validate from "../middlewares/validator.middlleware.js";
 import orderSchema from "../libs/schema/order.schema.js";
 
 const router = express.Router();
 
-//! Create orders route
+//! Create order route
 router.post(
   "/",
   Auth,
@@ -20,7 +24,7 @@ router.post(
 //! Get all orders route
 router.get("/", Auth, roleBasedAuth(ROLE_ADMIN), orderController.getAllOrders);
 
-//!Get All Orders By User route
+//! Get all orders by user route
 router.get(
   "/users",
   Auth,
@@ -28,10 +32,7 @@ router.get(
   orderController.getAllOrdersByUser,
 );
 
-//! Get  orders by Id route
-router.get("/:id", Auth, orderController.getOrderById);
-
-//? Get  orders by merchant route
+//! Get orders by merchant route (must be before "/:id")
 router.get(
   "/merchants",
   Auth,
@@ -39,9 +40,10 @@ router.get(
   orderController.getOrdersByMerchant,
 );
 
- 
- 
-//! Update Order Status
+//! Get order by id route (keep after the fixed paths)
+router.get("/:id", Auth, orderController.getOrderById);
+
+//! Update order status route
 router.put(
   "/:id/status",
   Auth,
@@ -50,7 +52,7 @@ router.put(
   orderController.updateOrderStatus,
 );
 
-//! Delete  orders  route
+//! Delete order route
 router.delete(
   "/:id",
   Auth,
@@ -58,25 +60,13 @@ router.delete(
   orderController.deleteOrders,
 );
 
-//!Cancel order route
-router.patch(
-  "/:id/cancel",
-  Auth,
-  orderController.cancelOrder,
-);
-//!confirm order route
-router.patch(
-  "/:id/confirm",
-  Auth,
-  orderController.confirmOrder,
-);
+//! Cancel order route
+router.patch("/:id/cancel", Auth, orderController.cancelOrder);
 
+//! Confirm order route
+router.patch("/:id/confirm", Auth, orderController.confirmOrder);
 
-
-
-
-
-//? payment via cash 
+//! Payment via cash
 router.put(
   "/:id/payment/cash",
   Auth,
@@ -84,12 +74,7 @@ router.put(
   orderController.orderPaymentViaCash,
 );
 
-
-
-
-
-
-//? payment via khalti
+//! Payment via khalti
 router.put(
   "/:id/payment/khalti",
   Auth,
@@ -97,26 +82,12 @@ router.put(
   orderController.orderPaymentViaKhalti,
 );
 
-
-
-//?payment via stripe
+//! Payment via stripe
 router.put(
   "/:id/payment/stripe",
   Auth,
   roleBasedAuth(ROLE_CUSTOMER),
   orderController.orderPaymentViaStripe,
 );
-
-
-
-
-
-
-
-
-
-
-
-
 
 export default router;

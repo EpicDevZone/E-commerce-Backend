@@ -1,11 +1,11 @@
-const roleBasedAuth = (role) => (req, res, next) => {
-  const userRoles = req.user.roles;
+const roleBasedAuth =
+  (...roles) =>
+  (req, res, next) => {
+    const userRoles = req.user?.roles || [];
 
-  if (userRoles.includes(role)) return next();
+    if (roles.some((role) => userRoles.includes(role))) return next();
 
-  console.log("role");
-
-  res.status(403).json({ message: "Forbidden" });
-};
+    return res.status(403).json({ message: "Access denied." });
+  };
 
 export default roleBasedAuth;
