@@ -1,32 +1,24 @@
 import jwt from "../utils/jwt.js";
 
-// Verify user logged in state (authentication)
 const auth = (req, res, next) => {
   const authHeader = req.headers.authorization;
 
   let token;
-
   if (authHeader && authHeader.startsWith("Bearer ")) {
     token = authHeader.split(" ")[1];
   } else {
-    const cookie = req.headers.cookie;
-
-    token = cookie?.split("=")[1];
+    token = req.cookies?.token;
   }
 
   if (!token) {
-    res.status(401).json({ message: "Unauthorized." });
+    return res.status(401).json({ message: "Unauthorized." });
   }
 
   try {
-    const data = jwt.verifyToken(token);
-
-    req.user = data;
-
+    req.user = jwt.verifyToken(token);
     next();
   } catch (error) {
-    console.log(error);
-    res.status(400).json({ message: "Invalid token." });
+    return res.status(401).json({ message: "Invalid token." });
   }
 };
 
