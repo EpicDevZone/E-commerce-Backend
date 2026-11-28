@@ -13,6 +13,20 @@ import SendEmail from "./utils/emailSend.js";
 //?initialize the app
 const app = express();
 
+
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://your-frontend.vercel.app",
+];
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
+
 //! this is used instead of body-parser to parse the request body
 app.use(express.json());
 
