@@ -10,6 +10,7 @@ import multer from "multer";
 import connectCloudinary from "./config/cloudinary.js";
 import SendEmail from "./utils/emailSend.js";
 import cors from "cors";
+import cookieParser from "cookie-parser";
 
 //?initialize the app
 const app = express();
@@ -21,11 +22,12 @@ app.use(
     origin: allowedOrigins,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
-     credentials: true,
+    credentials: true,
   }),
 );
 
 //! this is used instead of body-parser to parse the request body
+app.use(cookieParser());
 app.use(express.json());
 
 //!file upload at RAM
