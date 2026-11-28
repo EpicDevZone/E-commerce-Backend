@@ -3,6 +3,8 @@ const roleBasedAuth = (role) => (req, res, next) => {
 
   if (userRoles.includes(role)) return next();
 
+  console.log("role");
+
   res.status(403).json({ message: "Forbidden" });
 };
 

@@ -61,6 +61,20 @@ const getOrderById = async (req, res) => {
       .json({ message: "Order Not found", error: error.message });
   }
 };
+
+//? get orders by merchant
+const getOrdersByMerchant = async (req, res) => {
+  try {
+    const orders = await orderService.getOrdersByMerchant(req.user._id);
+
+    console.log(req.user._id);
+
+    res.json(orders);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+};
+
 //! Update order status controller
 const updateOrderStatus = async (req, res) => {
   try {
@@ -124,6 +138,52 @@ const confirmOrder = async (req, res) => {
   }
 };
 
+//? payment via cash
+const orderPaymentViaCash = async (req, res) => {
+  try {
+    console.log("Cash payment controller called");
+    console.log(req.params.id , req.user);
+    const order = await orderService.orderPaymentViaCash(
+      req.params.id,
+      req.user,
+    );
+
+    res.json(order);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+};
+
+//? payment via khalti
+const orderPaymentViaKhalti = async (req, res) => {
+  try {
+    const order = await orderService.orderPaymentViaKhalti(
+      req.params.id,
+      req.user,
+    );
+
+    console.log(order);
+
+    res.json(order);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+};
+
+//? payment via stripe
+const orderPaymentViaStripe = async (req, res) => {
+  try {
+    const order = await orderService.orderPaymentViaStripe(
+      req.params.id,
+      req.user,
+    );
+
+    res.json(order);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+};
+
 export default {
   createOrders,
   getAllOrders,
@@ -133,4 +193,8 @@ export default {
   deleteOrders,
   cancelOrder,
   confirmOrder,
+  orderPaymentViaCash,
+  orderPaymentViaKhalti,
+  orderPaymentViaStripe,
+  getOrdersByMerchant,
 };

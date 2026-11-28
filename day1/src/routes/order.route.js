@@ -1,7 +1,7 @@
 import express from "express";
 import orderController from "../controllers/order.controller.js";
 import Auth from "../middlewares/auth.middleware.js";
-import { ROLE_ADMIN, ROLE_CUSTOMER } from "../constants/roles.js";
+import { ROLE_ADMIN, ROLE_CUSTOMER , ROLE_MERCHANT } from "../constants/roles.js";
 import roleBasedAuth from "../middlewares/roleBasedAuth.middleware.js";
 import validate from "../middlewares/validator.middlleware.js";
 import orderSchema from "../libs/schema/order.schema.js";
@@ -31,6 +31,16 @@ router.get(
 //! Get  orders by Id route
 router.get("/:id", Auth, orderController.getOrderById);
 
+//? Get  orders by merchant route
+router.get(
+  "/merchants",
+  Auth,
+  roleBasedAuth(ROLE_MERCHANT),
+  orderController.getOrdersByMerchant,
+);
+
+ 
+ 
 //! Update Order Status
 router.put(
   "/:id/status",
@@ -52,15 +62,61 @@ router.delete(
 router.patch(
   "/:id/cancel",
   Auth,
-  roleBasedAuth(ROLE_CUSTOMER),
   orderController.cancelOrder,
 );
 //!confirm order route
 router.patch(
   "/:id/confirm",
   Auth,
-  roleBasedAuth(ROLE_CUSTOMER),
   orderController.confirmOrder,
 );
+
+
+
+
+
+
+//? payment via cash 
+router.put(
+  "/:id/payment/cash",
+  Auth,
+  roleBasedAuth(ROLE_CUSTOMER),
+  orderController.orderPaymentViaCash,
+);
+
+
+
+
+
+
+//? payment via khalti
+router.put(
+  "/:id/payment/khalti",
+  Auth,
+  roleBasedAuth(ROLE_CUSTOMER),
+  orderController.orderPaymentViaKhalti,
+);
+
+
+
+//?payment via stripe
+router.put(
+  "/:id/payment/stripe",
+  Auth,
+  roleBasedAuth(ROLE_CUSTOMER),
+  orderController.orderPaymentViaStripe,
+);
+
+
+
+
+
+
+
+
+
+
+
+
 
 export default router;
