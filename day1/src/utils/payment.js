@@ -30,7 +30,7 @@ export const payViaStripe = async (input) => {
   const stripe = new Stripe(config.stripeSecretKey);
 
   const paymentIntent = await stripe.paymentIntents.create({
-    amount: Math.ceil(input.amount),
+    amount: Math.ceil(input.amount * 100),
     currency: input.currency || "npr",
     metadata: {
       customer_name: input.customerInfo.name,

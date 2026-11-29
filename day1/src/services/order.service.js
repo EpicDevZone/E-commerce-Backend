@@ -111,6 +111,7 @@ const getOrderById = async (id, user) => {
     .populate("user", "name email phone")
     .populate("orderItems.product", "name brand category price imageUrls")
     .populate("payment", "transactionId amount method status");
+
   if (!order) {
     throw {
       statusCode: 404,
@@ -118,7 +119,10 @@ const getOrderById = async (id, user) => {
     };
   }
 
-  if (order.user.toString() !== user.id && !user.roles.includes(ROLE_ADMIN)) {
+  if (
+    order.user._id.toString() !== user.id &&
+    !user.roles.includes(ROLE_ADMIN)
+  ) {
     throw {
       statusCode: 403,
       message: "Access Denied",
@@ -236,9 +240,11 @@ const confirmOrder = async (id, user) => {
 
 //? Payment via cash
 const orderPaymentViaCash = async (id, user) => {
-  const order = await getOrderById(id, user);
+  console.log(id, user);
 
+  const order = await getOrderById(id, user);
   console.log(order);
+
 
   const orderPayment = await Payment.create({
     method: "CASH",
@@ -251,7 +257,7 @@ const orderPaymentViaCash = async (id, user) => {
       status: ORDER_STATUS_CONFIRMED,
       payment: orderPayment._id,
     },
-    { new: true },
+    { returnDocument: "after"  },
   );
 };
 
