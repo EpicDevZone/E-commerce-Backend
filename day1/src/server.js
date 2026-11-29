@@ -14,11 +14,9 @@ import cookieParser from "cookie-parser";
 
 //?initialize the app
 const app = express();
+app.set("trust proxy", 1);
 
-const allowedOrigins = [
-  "http://localhost:3000",
-  "https://frontendecommerce-hvhpm4srm-sunils-projects-0b1f09ee.vercel.app/",
-];
+const allowedOrigins = ["http://localhost:3000", process.env.CLIENT_URL];
 
 app.use(
   cors({
@@ -68,6 +66,9 @@ app.use("/api/orders", orderRoutes);
 // });
 
 //?start the server
-app.listen(config.port, () => {
-  console.log(`Server is running on port ${config.port}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(config.port, () => console.log(`Server is running on port ${config.port}`));
+}
+
+
+export default app;
