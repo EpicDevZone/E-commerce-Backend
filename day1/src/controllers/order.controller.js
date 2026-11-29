@@ -141,8 +141,6 @@ const confirmOrder = async (req, res) => {
 //? payment via cash
 const orderPaymentViaCash = async (req, res) => {
   try {
-    console.log("Cash payment controller called");
-    console.log(req.params.id , req.user);
     const order = await orderService.orderPaymentViaCash(
       req.params.id,
       req.user,
