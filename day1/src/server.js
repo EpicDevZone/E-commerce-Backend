@@ -15,7 +15,10 @@ import cookieParser from "cookie-parser";
 //?initialize the app
 const app = express();
 
-const allowedOrigins = ["http://localhost:3000"];
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://frontendecommerce-hvhpm4srm-sunils-projects-0b1f09ee.vercel.app/",
+];
 
 app.use(
   cors({
