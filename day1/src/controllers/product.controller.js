@@ -63,7 +63,7 @@ const updateProduct = async (req, res) => {
       req.params.id,
       req.body,
       req.user.id,
-      req.files
+      req.files,
     );
 
     if (!updatedProduct) {
@@ -137,6 +137,15 @@ const getCategories = async (req, res) => {
     });
   }
 };
+const getTotalCount = async (req, res) => {
+  try {
+    const brands = await productService.getTotalCount();
+
+    res.json(brands);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+};
 
 export default {
   createProduct,
@@ -146,4 +155,5 @@ export default {
   deleteProduct,
   getBrands,
   getCategories,
+  getTotalCount,
 };

@@ -110,6 +110,11 @@ const getCategories = async () => {
   return categories;
 };
 
+//? get total count service 
+const getTotalCount = async () => {
+  return await productModel.countDocuments();
+};
+
 export default {
   createProduct,
   getProducts,
@@ -118,4 +123,5 @@ export default {
   deleteProduct,
   getBrands,
   getCategories,
+  getTotalCount,
 };
