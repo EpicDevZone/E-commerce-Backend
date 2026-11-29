@@ -6,7 +6,7 @@ export const payViaKhalti = async (input) => {
   const data = {
     return_url: `${config.khalti.returnUrl}/${input.orderId}/confirm`,
     website_url:config.khalti.apiUrl,
-    amount: Math.ceil(input.amount),
+    amount: Math.ceil(input.amount * 100),
     purchase_order_id: input.orderNumber,
     purchase_order_name: input.orderName,
     customer_info: input.customerInfo,
